@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Boutique - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Rechercher..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" id="userBtn">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 Accueil</a></li>
+            <li class="menu-item"><a href="/tracking">📬 Suivi Colis</a></li>
+            <li class="menu-item"><a href="/shop">🛍️ Boutique</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Devenir Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <div>
+                <h1 class="page-title" id="storeName">Ma Boutique</h1>
+                <p id="storeCategory" style="color: #666; font-size: 18px; margin: 0;">Catégorie: Électronique</p>
+            </div>
+            <button onclick="logout()" style="padding: 10px 20px; background: #c41e3a; color: white; border: none; border-radius: 5px; cursor: pointer;">🔓 Déconnexion</button>
+        </div>
+
+        <div id="loadingMessage" style="text-align: center; padding: 40px;">
+            <p style="color: #666;">Chargement de votre boutique...</p>
+        </div>
+
+        <div id="shopContent" style="display: none;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div id="itemsList">
+                    <!-- Articles affichés ici -->
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" style="display: none; text-align: center; padding: 40px; background: #f8d7da; color: #721c24; border-radius: 5px;"></div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Services de livraison professionnels à Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/tracking">Suivi Colis</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Devenir Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgique</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script>
+        // Load shop items on page load
+        window.addEventListener('load', loadShopItems);
+
+        async function loadShopItems() {
+            try {
+                // First check if user is logged in
+                const authResponse = await fetch('/api/auth-status');
+                const authData = await authResponse.json();
+
+                if (!authData.loggedIn) {
+                    window.location.href = '/shop';
+                    return;
+                }
+
+                // Update header with user info
+                document.getElementById('userBtn').textContent = `👤 ${authData.username}`;
+
+                // Load shop items
+                const response = await fetch('/api/shop/items');
+                const data = await response.json();
+
+                if (!data.success) {
+                    showError('Impossible de charger la boutique: ' + data.message);
+                    return;
+                }
+
+                // Update page title
+                document.getElementById('storeName').textContent = `Boutique ${data.companyName}`;
+                document.getElementById('storeCategory').textContent = `Catégorie: ${data.categoryName}`;
+
+                // Display items
+                displayItems(data.items);
+
+                document.getElementById('loadingMessage').style.display = 'none';
+                document.getElementById('shopContent').style.display = 'block';
+            } catch (error) {
+                console.error('Error loading shop:', error);
+                showError('Erreur lors du chargement de la boutique');
+            }
+        }
+
+        function displayItems(items) {
+            const container = document.getElementById('itemsList').parentElement;
+            container.innerHTML = '';
+
+            items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'card';
+                itemDiv.innerHTML = `
+                    <h3 style="color: #1a3a7a; margin-top: 0;">${item.name}</h3>
+                    <p style="color: #666; margin: 10px 0;">${item.description}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 24px; color: #c41e3a; font-weight: bold;">${item.price.toFixed(2)} €</span>
+                        <button onclick="addToCart(${item.id}, '${item.name}', ${item.price})" 
+                                style="padding: 8px 15px; background: #c41e3a; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            🛒 Ajouter
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('loadingMessage').style.display = 'none';
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorMessage').style.display = 'block';
+        }
+
+        function addToCart(itemId, itemName, price) {
+            alert(`✅ ${itemName} (${price}€) ajouté au panier!`);
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    window.location.href = '/shop';
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

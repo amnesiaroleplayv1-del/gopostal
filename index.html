@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GoPostal - Services de livraison professionnels à Liège">
+    <meta name="keywords" content="livraison, suivi, GoPostal, Liège, logistique">
+    <title>GoPostal - Services de Livraison Professionnels</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Rechercher..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon">
+                <span>🌍</span>
+                <span>Liège</span>
+            </div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Connexion GoPostal</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Identifiant" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit">Se Connecter</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== MAIN NAVIGATION MENU ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item">
+                <a href="/tracking">📬 Suivi Colis</a>
+            </li>
+            <li class="menu-item">
+                <a href="#">🛍️ Services</a>
+                <ul class="submenu">
+                    <li><a href="/tracking">Suivre mon colis</a></li>
+                    <li><a href="/become-client">Devenir client</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="/shop">🛍️ Boutique</a>
+            </li>
+            <li class="menu-item">
+                <a href="/become-client">👥 Devenir Client</a>
+            </li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" style="position: relative; height: 400px; overflow: hidden; margin-bottom: 40px;">
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #c41e3a 0%, #1a3a7a 100%); display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: white;">
+                <h1 style="font-size: 48px; margin-bottom: 20px;">Bienvenue chez GoPostal</h1>
+                <p style="font-size: 20px; margin-bottom: 30px;">Services de Livraison Rapides, Fiables et Professionnels</p>
+                <a href="/tracking" style="display: inline-block; padding: 12px 30px; background: white; color: #c41e3a; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Suivre Votre Colis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUICK TRACKING SECTION ===== -->
+    <div class="container">
+        <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 40px;">
+            <h2 style="text-align: center; color: #1a3a7a; margin-bottom: 20px;">Suivi Rapide</h2>
+            <form onsubmit="quickTrack(event)" style="display: flex; gap: 10px; max-width: 500px; margin: 0 auto;">
+                <input type="text" id="quickTrackNumber" placeholder="Entrez le numéro de suivi (ex: GOPOSTAL2026001)" required style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <button type="submit" style="padding: 10px 20px; background: linear-gradient(90deg, #c41e3a 0%, #1a3a7a 100%); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">🔍 Suivre</button>
+            </form>
+            <div id="quickTrackResult" style="margin-top: 20px; padding: 15px; border-radius: 5px; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- ===== OUR SERVICES ===== -->
+    <div class="container">
+        <h2 style="text-align: center; color: #1a3a7a; margin-bottom: 40px; font-size: 28px;">Nos Services</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 40px;">
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: 15px;">📍</div>
+                <h3 style="color: #c41e3a; margin-bottom: 10px;">Suivi en Temps Réel</h3>
+                <p>Suivez vos colis avec notre système de suivi en temps réel. Sachez exactement où se trouve votre livraison.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: 15px;">🚚</div>
+                <h3 style="color: #c41e3a; margin-bottom: 10px;">Livraison Rapide</h3>
+                <p>Obtenez vos colis livrés rapidement et de manière fiable. Notre flotte assure les livraisons à temps.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: 15px;">💼</div>
+                <h3 style="color: #c41e3a; margin-bottom: 10px;">Solutions Professionnelles</h3>
+                <p>Solutions de livraison personnalisées pour les entreprises de toutes tailles. Devenez partenaire GoPostal.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Services de livraison professionnels à Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/tracking">Suivi Colis</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Devenir Client</a></li>
+                    <li><a href="/shop">Boutique</a></li>
+                    <li><a href="/careers">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📞 +32 4 XXX XXX</p>
+                <p>📍 Liège, Belgique</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        function quickTrack(e) {
+            e.preventDefault();
+            const trackingNumber = document.getElementById('quickTrackNumber').value;
+            window.location.href = '/tracking?id=' + trackingNumber;
+        }
+    </script>
+</body>
+</html>

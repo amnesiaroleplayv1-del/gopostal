@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">📦</div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Rechercher..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Connexion GoPostal</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit">Se Connecter</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 Accueil</a></li>
+            <li class="menu-item"><a href="/tracking">📦 Suivi Colis</a></li>
+            <li class="menu-item"><a href="/shop">🛒 Boutique</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Devenir Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div style="background: linear-gradient(135deg, #c41e3a 0%, #1a3a7a 100%); color: white; padding: 60px 20px; text-align: center; border-radius: 10px; margin-bottom: 50px;">
+            <h1 style="margin: 0; font-size: 48px; margin-bottom: 20px;">Services de Livraison GoPostal</h1>
+            <p style="margin: 0; font-size: 18px; opacity: 0.95;">Choisissez le plan de livraison parfait pour votre entreprise</p>
+        </div>
+
+        <!-- Pricing Plans -->
+        <div style="max-width: 1200px; margin: 0 auto; margin-bottom: 60px;">
+            <h2 style="color: #1a3a7a; text-align: center; margin-bottom: 40px;">Nos Plans de Livraison</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                
+                <!-- Standard Plan -->
+                <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 4px solid #666;">
+                    <h3 style="color: #1a3a7a; margin-top: 0;">📦 Standard</h3>
+                    <div style="font-size: 36px; color: #c41e3a; font-weight: bold; margin: 20px 0;">2,50€<span style="font-size: 18px; color: #666;">/livraison</span></div>
+                    <p style="color: #666; margin-bottom: 20px;">Parfait pour les envois occasionnels et les petites entreprises.</p>
+                    <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                        <li style="padding: 8px 0; color: #666;">✓ Livraison en 2-3 jours ouvrables</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Suivi en temps réel</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Assurance de base (100€)</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Support par e-mail</li>
+                        <li style="padding: 8px 0; color: #999;">✗ Livraison programmée</li>
+                    </ul>
+                    <button onclick="selectPlan('Standard')" style="width: 100%; padding: 12px; background: #666; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Choisir le Plan</button>
+                </div>
+
+                <!-- Express Plan -->
+                <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-top: 4px solid #c41e3a; transform: translateY(-10px);">
+                    <div style="background: #c41e3a; color: white; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-bottom: 15px; font-weight: bold;">LE PLUS POPULAIRE</div>
+                    <h3 style="color: #1a3a7a; margin: 10px 0 0;">⚡ Express</h3>
+                    <div style="font-size: 36px; color: #c41e3a; font-weight: bold; margin: 20px 0;">4,99€<span style="font-size: 18px; color: #666;">/livraison</span></div>
+                    <p style="color: #666; margin-bottom: 20px;">Idéal pour des livraisons fiables, rapides et suivies.</p>
+                    <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                        <li style="padding: 8px 0; color: #666;">✓ Livraison en 1 jour ouvrable</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Suivi en temps réel par SMS</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Assurance renforcée (500€)</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Support prioritaire</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Livraison programmée (8h-18h)</li>
+                    </ul>
+                    <button onclick="selectPlan('Express')" style="width: 100%; padding: 12px; background: #c41e3a; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Choisir le Plan</button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 4px solid #1a3a7a;">
+                    <h3 style="color: #1a3a7a; margin-top: 0;">👑 Premium</h3>
+                    <div style="font-size: 36px; color: #1a3a7a; font-weight: bold; margin: 20px 0;">7,99€<span style="font-size: 18px; color: #666;">/livraison</span></div>
+                    <p style="color: #666; margin-bottom: 20px;">Pour les entreprises à fort volume avec des exigences spéciales.</p>
+                    <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                        <li style="padding: 8px 0; color: #666;">✓ Livraison le jour même (matin uniquement)</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Suivi GPS + preuve photo</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Assurance premium (1000€)</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Support dédié 24/7</li>
+                        <li style="padding: 8px 0; color: #666;">✓ Planification et signatures personnalisées</li>
+                    </ul>
+                    <button onclick="selectPlan('Premium')" style="width: 100%; padding: 12px; background: #1a3a7a; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Choisir le Plan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add-on Services -->
+        <div style="max-width: 1000px; margin: 0 auto; margin-bottom: 60px;">
+            <h2 style="color: #1a3a7a; text-align: center; margin-bottom: 40px;">Services Complémentaires</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">📸 Preuve Photo</h4>
+                    <p style="color: #666; margin: 10px 0;">Le livreur prend une photo du lieu de livraison</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+0,50€</p>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">📦 Manipulation Spéciale</h4>
+                    <p style="color: #666; margin: 10px 0;">Matériaux fragiles, surdimensionnés ou dangereux</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+2,00€</p>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">🔐 Signature Requise</h4>
+                    <p style="color: #666; margin: 10px 0;">Le destinataire doit signer pour le colis</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+1,00€</p>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">❄️ Contrôle de Température</h4>
+                    <p style="color: #666; margin: 10px 0;">Livraison climatisée pour les produits périssables</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+3,50€</p>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">🎁 Emballage Cadeau</h4>
+                    <p style="color: #666; margin: 10px 0;">Service d'emballage cadeau professionnel</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+2,50€</p>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #c41e3a;">
+                    <h4 style="color: #1a3a7a; margin-top: 0;">📞 Notifications SMS</h4>
+                    <p style="color: #666; margin: 10px 0;">Mises à jour SMS en temps réel pour chaque livraison</p>
+                    <p style="color: #c41e3a; font-weight: bold;">+0,25€</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Discounts -->
+        <div style="background: linear-gradient(135deg, #f0f0f0, #f9f9f9); padding: 40px 20px; border-radius: 10px; margin-bottom: 60px;">
+            <h2 style="color: #1a3a7a; text-align: center; margin-top: 0; margin-bottom: 30px;">Remises sur Volume</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: #1a3a7a;">Livraisons Mensuelles</td>
+                        <td style="padding: 15px; border: 1px solid #ddd; font-weight: bold; color: #1a3a7a;">Remise</td>
+                    </tr>
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border: 1px solid #ddd;">1 - 50</td>
+                        <td style="padding: 15px; border: 1px solid #ddd; color: #666;">Pas de remise</td>
+                    </tr>
+                    <tr style="background: #f9f9f9;">
+                        <td style="padding: 15px; border: 1px solid #ddd;">51 - 200</td>
+                        <td style="padding: 15px; border: 1px solid #ddd; color: #c41e3a; font-weight: bold;">5% de réduction</td>
+                    </tr>
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border: 1px solid #ddd;">201 - 500</td>
+                        <td style="padding: 15px; border: 1px solid #ddd; color: #c41e3a; font-weight: bold;">10% de réduction</td>
+                    </tr>
+                    <tr style="background: #f9f9f9;">
+                        <td style="padding: 15px; border: 1px solid #ddd;">500+</td>
+                        <td style="padding: 15px; border: 1px solid #ddd; color: #c41e3a; font-weight: bold;">15% de réduction + Tarification personnalisée</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="background: linear-gradient(135deg, #c41e3a 0%, #1a3a7a 100%); color: white; padding: 60px 20px; text-align: center; border-radius: 10px; margin-bottom: 60px;">
+            <h2 style="margin-top: 0; margin-bottom: 20px;">Prêt à Commencer ?</h2>
+            <p style="margin: 0 0 30px; font-size: 16px;">Inscrivez-vous maintenant et commencez à envoyer avec GoPostal aujourd'hui.</p>
+            <a href="/become-client" style="display: inline-block; background: white; color: #c41e3a; padding: 12px 40px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 16px; margin-right: 15px;">👥 Devenir Client</a>
+            <a href="/#quickTrack" style="display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 12px 40px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 16px;">📦 Suivre le Colis</a>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Services de livraison professionnels à Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/tracking">Suivre le Colis</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Devenir Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgique</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script>
+        function selectPlan(planName) {
+            alert(`${planName} plan selected! Redirecting to registration...`);
+            window.location.href = '/become-client';
+        }
+    </script>
+</body>
+</html>

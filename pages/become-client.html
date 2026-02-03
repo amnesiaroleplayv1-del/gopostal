@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir Client - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">📦</div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Rechercher..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Connexion GoPostal</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit">Se Connecter</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 Accueil</a></li>
+            <li class="menu-item"><a href="/tracking">📦 Suivi Colis</a></li>
+            <li class="menu-item"><a href="/shop">🛒 Boutique</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Devenir Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <h1 class="page-title">Devenir Client GoPostal</h1>
+
+        <div style="max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Rejoignez GoPostal et bénéficiez de services de livraison professionnels pour votre entreprise.</p>
+
+            <div class="form-message" id="formMessage" style="margin-bottom: 20px;"></div>
+
+            <form id="clientForm" onsubmit="submitClientForm(event)">
+                <div class="form-group">
+                    <label>Nom Prénom complet *</label>
+                    <input type="text" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nom de l'entreprise *</label>
+                    <input type="text" name="companyName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Grade/Poste *</label>
+                    <input type="text" name="grade" placeholder="e.g., Manager, CEO" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Spécialités de l'entreprise *</label>
+                    <input type="text" name="specialties" placeholder="e.g., E-commerce, Retail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description de l'entreprise *</label>
+                    <textarea name="description" rows="4" placeholder="Parlez-nous de votre entreprise..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Fréquence de volume de commandes *</label>
+                    <select name="orderVolume" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="jour">Par jour</option>
+                        <option value="semaine">Par semaine</option>
+                        <option value="mois">Par mois</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre moyen de commandes *</label>
+                    <input type="number" name="orderCount" min="1" placeholder="e.g., 50" required>
+                </div>
+
+                <button type="submit" class="form-button">🚀 Enregistrer en tant que Client</button>
+            </form>
+        </div>
+
+        <!-- INFO SECTION -->
+        <div style="max-width: 700px; margin: 60px auto;">
+            <h2 style="color: #1a3a7a; text-align: center; margin-bottom: 30px;">Pourquoi choisir GoPostal?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">⚡</div>
+                    <h3 style="color: #c41e3a;">Installation Rapide</h3>
+                    <p>Commencez en quelques minutes avec notre processus d'inscription simple.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">💰</div>
+                    <h3 style="color: #c41e3a;">Tarifs Compétitifs</h3>
+                    <p>Profitez de nos tarifs compétitifs adaptés aux besoins de votre entreprise.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📞</div>
+                    <h3 style="color: #c41e3a;">Support</h3>
+                    <p>Nos équipes de support sont disponibles 24h/24 et 7j/7 pour vous aider.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">🌍</div>
+                    <h3 style="color: #c41e3a;">Livraison</h3>
+                    <p>Large couverture à travers Liège et les régions environnantes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p></p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">acceuil</a></li>
+                    <li><a href="/tracking">Suivre mon colis</a></li>
+                    <li><a href="/about">À propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">devenir Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgium</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script>
+        async function submitClientForm(e) {
+            e.preventDefault();
+
+            const formData = new FormData(document.getElementById('clientForm'));
+            const data = {
+                fullName: formData.get('fullName'),
+                companyName: formData.get('companyName'),
+                grade: formData.get('grade'),
+                specialties: formData.get('specialties'),
+                description: formData.get('description'),
+                orderVolume: formData.get('orderVolume'),
+                orderCount: formData.get('orderCount')
+            };
+
+            const messageDiv = document.getElementById('formMessage');
+
+            try {
+                const response = await fetch('/api/register-client', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    messageDiv.className = 'form-message success';
+                    messageDiv.textContent = '✅ ' + result.message + ' Notre équipe vous contactera bientôt.';
+                    messageDiv.style.display = 'block';
+                    document.getElementById('clientForm').reset();
+
+                    // Scroll to message
+                    messageDiv.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    messageDiv.className = 'form-message error';
+                    messageDiv.textContent = '❌ ' + (result.message || 'Échec de l\'inscription. Veuillez réessayer.');
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Form error:', error);
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = '❌ Erreur réseau. Veuillez réessayer.';
+                messageDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

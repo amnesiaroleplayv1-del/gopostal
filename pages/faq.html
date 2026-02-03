@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">📦</div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Search..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Login</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>GoPostal Login</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 Home</a></li>
+            <li class="menu-item"><a href="/tracking">📬 Track Package</a></li>
+            <li class="menu-item"><a href="/shop">🛍️ Shop</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Become Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Company</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <h1 class="page-title">Frequently Asked Questions</h1>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="text-align: center; color: #666; margin-bottom: 40px; font-size: 18px;">Find answers to common questions about GoPostal services.</p>
+
+            <!-- Search FAQ -->
+            <div style="margin-bottom: 40px;">
+                <input type="text" id="faqSearch" placeholder="Search FAQs..." style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px;">
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="faq-container">
+                <!-- Tracking Section -->
+                <div class="faq-section">
+                    <h2 style="color: #1a3a7a; margin-top: 40px; padding-bottom: 10px; border-bottom: 3px solid #c41e3a;">📦 Package Tracking</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ How can I track my package?
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can track your package by visiting our <a href="/tracking">Track Package page</a> and entering your tracking number. You'll get real-time updates about your delivery status and location.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What is a tracking number?
+                        </div>
+                        <div class="faq-answer">
+                            <p>A tracking number is a unique identifier provided for each shipment. It starts with "GOPOSTAL" followed by numbers (e.g., GOPOSTAL2026001). You'll receive this number via email when your package is dispatched.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ How often is tracking information updated?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Tracking information is updated in real-time as your package moves through our delivery network. Updates are provided for major events: pickup, in-transit, out for delivery, and delivery completion.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What if I can't find my tracking number?
+                        </div>
+                        <div class="faq-answer">
+                            <p>You should have received your tracking number via email from the sender or you can contact our customer support team. We can help you locate your package using your name and address.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Section -->
+                <div class="faq-section">
+                    <h2 style="color: #1a3a7a; margin-top: 40px; padding-bottom: 10px; border-bottom: 3px solid #c41e3a;">🚚 Delivery</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What are your delivery areas?
+                        </div>
+                        <div class="faq-answer">
+                            <p>GoPostal currently operates in Liège and surrounding regions in Belgium. We are constantly expanding our service area. Check our website for the latest coverage information.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What are the delivery times?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Standard delivery takes 2-3 business days. Express delivery is available in selected areas (1 business day). Delivery times depend on your location and service type selected.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ Can I schedule a delivery?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! Clients can schedule deliveries through their account dashboard. You can choose specific dates and time windows that work best for you.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What if my package is delayed?
+                        </div>
+                        <div class="faq-answer">
+                            <p>We aim for on-time delivery. If there's a delay, you'll be notified immediately. Contact our support team if your package is significantly delayed - we'll investigate and resolve it promptly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Registration Section -->
+                <div class="faq-section">
+                    <h2 style="color: #1a3a7a; margin-top: 40px; padding-bottom: 10px; border-bottom: 3px solid #c41e3a;">👥 Becoming a Client</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What are the requirements to become a GoPostal client?
+                        </div>
+                        <div class="faq-answer">
+                            <p>You need to be a registered business with a valid company name. We accept all types of businesses: e-commerce stores, retail shops, wholesalers, etc. <a href="/become-client">Start your registration here</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ How long does registration take?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Registration is quick - just 5 minutes to fill out the form. Our team reviews applications within 24 hours and will contact you with next steps and pricing information.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What information do I need to provide?
+                        </div>
+                        <div class="faq-answer">
+                            <p>We need: company name, your contact information, job position, business description, and an estimate of your monthly order volume. This helps us tailor our services to your needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ Are there any setup fees?
+                        </div>
+                        <div class="faq-answer">
+                            <p>No setup fees! You only pay for deliveries you make. We offer competitive rates based on your order volume and delivery frequency. Custom pricing is available for high-volume clients.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account & Payment Section -->
+                <div class="faq-section">
+                    <h2 style="color: #1a3a7a; margin-top: 40px; padding-bottom: 10px; border-bottom: 3px solid #c41e3a;">💳 Account & Payment</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ How do I reset my password?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Click "Forgot password?" on the login page and enter your email address. You'll receive instructions to reset your password within minutes.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What payment methods do you accept?
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept bank transfers, credit cards, and invoicing for registered clients. Payment can be per shipment or monthly depending on your preference.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ When will I be billed?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Invoices are generated immediately after shipment. Depending on your agreement, payment is typically due within 30 days. Real-time balance tracking is available in your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ Is my account information secure?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We use industry-standard encryption (SSL/TLS) and regular security audits. Your password is securely hashed and we never store sensitive payment information directly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="faq-section">
+                    <h2 style="color: #1a3a7a; margin-top: 40px; padding-bottom: 10px; border-bottom: 3px solid #c41e3a;">📞 Contact & Support</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ How can I contact customer support?
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can reach our team via email at <strong>info@gopostal.com</strong> or use the contact form on our website. We respond within 2 hours during business hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What are your business hours?
+                        </div>
+                        <div class="faq-answer">
+                            <p>GoPostal operates 24/7 for deliveries. Customer support is available Monday-Friday 8am-6pm, Saturday 9am-2pm. Emergency support available 24/7 for existing clients.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ➕ What if I need to file a complaint?
+                        </div>
+                        <div class="faq-answer">
+                            <p>We take all concerns seriously. Contact our support team with details of your issue and we'll investigate immediately. Compensation is available for service failures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Professional delivery services in Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/tracking">Track Package</a></li>
+                    <li><a href="/about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Become Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgium</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <style>
+        .faq-item {
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: #f5f5f5;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #efefef;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            background: white;
+            display: none;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-answer a {
+            color: #c41e3a;
+            text-decoration: none;
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            answer.classList.toggle('active');
+            
+            // Change icon
+            const icon = element.querySelector('span');
+            if (answer.classList.contains('active')) {
+                element.textContent = '➖ ' + element.textContent.substring(2);
+            } else {
+                element.textContent = '➕ ' + element.textContent.substring(2);
+            }
+        }
+
+        // Search FAQ functionality
+        document.getElementById('faqSearch').addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+            
+            items.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

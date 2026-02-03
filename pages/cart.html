@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <button class="user-btn">👤 Déconnexion</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Mon Panier</h1>
+        <div id="cartItems">
+            <!-- Articles ajoutés au panier -->
+        </div>
+        <div id="cartSummary">
+            <p>Total: <span id="cartTotal">0.00 €</span></p>
+            <input type="text" id="promoCode" placeholder="Code promo">
+            <button onclick="applyPromoCode()">Appliquer</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function loadCart() {
+            // Charger les articles du panier (exemple statique)
+            cart = [
+                { name: 'Article 1', quantity: 2, price: 10.0 },
+                { name: 'Article 2', quantity: 1, price: 20.0 }
+            ];
+            displayCart();
+        }
+
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            cartItems.innerHTML = '';
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.textContent = `${item.name} - ${item.quantity} x ${item.price.toFixed(2)} €`;
+                cartItems.appendChild(itemDiv);
+                total += item.quantity * item.price;
+            });
+
+            cartTotal.textContent = total.toFixed(2) + ' €';
+        }
+
+        function applyPromoCode() {
+            const promoCode = document.getElementById('promoCode').value;
+            if (promoCode === 'PROMO10') {
+                const cartTotal = document.getElementById('cartTotal');
+                let total = parseFloat(cartTotal.textContent);
+                total *= 0.9; // Réduction de 10%
+                cartTotal.textContent = total.toFixed(2) + ' €';
+                alert('Code promo appliqué avec succès !');
+            } else {
+                alert('Code promo invalide.');
+            }
+        }
+
+        window.onload = loadCart;
+    </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Search..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>GoPostal Connexion</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit">Connexion</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 accueil</a></li>
+            <li class="menu-item"><a href="/tracking">📬 Suivre mon colis</a></li>
+            <li class="menu-item"><a href="/shop">🛍️ Boutique</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Devenir Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <h1 class="page-title">GoPostal Client Connexion</h1>
+
+        <div style="max-width: 500px; margin: 0 auto;">
+            <!-- Login Form -->
+            <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="color: #1a3a7a; margin-bottom: 30px; text-align: center;">Se connecter à votre compte</h2>
+
+                <div class="form-message" id="loginMessage" style="margin-bottom: 20px;"></div>
+
+                <form id="loginPageForm" onsubmit="submitLoginForm(event)">
+                    <div class="form-group">
+                        <label>Nom d'utilisateur ou Email *</label>
+                        <input type="text" id="loginUsername" placeholder="Entrez votre nom d'utilisateur" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mot de passe *</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <label style="margin: 0;">
+                            <input type="checkbox" id="rememberMe"> souvenir de moi
+                        </label>
+                        <a href="#" style="color: #c41e3a; text-decoration: none; font-size: 14px;">Mot de passe oublié?</a>
+                    </div>
+
+                    <button type="submit" class="form-button" style="width: 100%;">🔓 Se connecter</button>
+                </form>
+            </div>
+
+
+
+            <!-- Don't have account section -->
+
+            <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h3 style="color: #1a3a7a; text-align: center; margin-top: 0;">Nouveau sur GoPostal?</h3>
+                <p style="text-align: center; color: #666;">Devenez partenaire et faites grandir votre entreprise avec nos services de livraison.</p>
+                <div style="text-align: center;">
+                    <a href="/become-client" class="form-button" style="display: inline-block; padding: 10px 30px; text-decoration: none;">👥 Devenir Client</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div style="max-width: 900px; margin: 60px auto;">
+            <h2 style="color: #1a3a7a; text-align: center; margin-bottom: 30px;">Avantages du Compte Client GoPostal</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📊</div>
+                    <h3 style="color: #c41e3a;">Suivi en temps réel</h3>
+                    <p>Suivez tous vos colis en temps réel avec des mises à jour détaillées de leur statut.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📈</div>
+                    <h3 style="color: #c41e3a;">Tableau de bord Analytics</h3>
+                    <p>Consultez des rapports détaillés et des analyses sur vos livraisons.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">🔐</div>
+                    <h3 style="color: #c41e3a;">Secure & Safe</h3>
+                    <p>Vos données sont protégées par une sécurité de niveau entreprise.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 36px; margin-bottom: 10px;">💳</div>
+                    <h3 style="color: #c41e3a;">Options de Paiement</h3>
+                    <p>Méthodes de paiement flexibles et options de facturation disponibles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Professional delivery services in Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Acceuil</a></li>
+                    <li><a href="/tracking">Suivre mon colis</a></li>
+                    <li><a href="/about">A propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Devenir Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgium</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script>
+        async function submitLoginForm(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            const messageDiv = document.getElementById('loginMessage');
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, rememberMe })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    messageDiv.className = 'form-message success';
+                    messageDiv.textContent = '✅ Login successful! Redirecting...';
+                    messageDiv.style.display = 'block';
+
+                    // Redirect after short delay
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    messageDiv.className = 'form-message error';
+                    messageDiv.textContent = '❌ ' + (result.message || 'Login failed. Please check your credentials.');
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = '❌ Network error. Please try again.';
+                messageDiv.style.display = 'block';
+            }
+        }
+
+        // Check if already logged in
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch('/api/auth-status');
+                const data = await response.json();
+                if (data.loggedIn) {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.log('Auth check error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi des Colis - Admin GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="/admin" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">GoPostal Admin</span>
+        </a>
+        <div class="header-right">
+            <button class="user-btn">👤 Déconnexion</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Suivi des Colis</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Numéro de Suivi</th>
+                    <th>Client</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="trackingTable">
+                <!-- Colis ajoutés dynamiquement -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadTrackingData() {
+            try {
+                const response = await fetch('/api/admin/tracking');
+                const data = await response.json();
+
+                const trackingTable = document.getElementById('trackingTable');
+                trackingTable.innerHTML = '';
+
+                data.packages.forEach(pkg => {
+                    const row = document.createElement('tr');
+
+                    row.innerHTML = `
+                        <td>${pkg.trackingNumber}</td>
+                        <td>${pkg.clientName}</td>
+                        <td>
+                            <select onchange="updateStatus('${pkg.trackingNumber}', this.value)">
+                                <option value="pris" ${pkg.status === 'pris' ? 'selected' : ''}>Pris en charge</option>
+                                <option value="preparation" ${pkg.status === 'preparation' ? 'selected' : ''}>En préparation</option>
+                                <option value="livraison" ${pkg.status === 'livraison' ? 'selected' : ''}>En livraison</option>
+                                <option value="livre" ${pkg.status === 'livre' ? 'selected' : ''}>Livré</option>
+                                <option value="retarde" ${pkg.status === 'retarde' ? 'selected' : ''}>Retardé</option>
+                                <option value="non-livre" ${pkg.status === 'non-livre' ? 'selected' : ''}>Non livré</option>
+                            </select>
+                        </td>
+                        <td><button onclick="notifyClient('${pkg.trackingNumber}')">Notifier Client</button></td>
+                    `;
+
+                    trackingTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement suivi colis:', error);
+            }
+        }
+
+        async function updateStatus(trackingNumber, status) {
+            try {
+                await fetch(`/api/admin/tracking/${trackingNumber}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                alert('Statut mis à jour avec succès');
+            } catch (error) {
+                console.error('Erreur mise à jour statut:', error);
+            }
+        }
+
+        async function notifyClient(trackingNumber) {
+            try {
+                await fetch(`/api/admin/tracking/${trackingNumber}/notify`, { method: 'POST' });
+                alert('Client notifié avec succès');
+            } catch (error) {
+                console.error('Erreur notification client:', error);
+            }
+        }
+
+        window.onload = loadTrackingData;
+    </script>
+</body>
+</html>

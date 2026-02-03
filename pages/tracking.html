@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi Colis - GoPostal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">📦</div>
+            <span class="logo-text">GoPostal</span>
+        </a>
+        <div class="header-right">
+            <input type="text" class="search-bar" placeholder="Rechercher..." id="searchBar">
+            <div id="searchResults" class="search-results"></div>
+            <div class="location-icon"><span>🌍</span><span>Liège</span></div>
+            <button class="user-btn" onclick="openLoginModal()">👤 Connexion</button>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Connexion GoPostal</h2>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <input type="text" id="username" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit">Se Connecter</button>
+            </form>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="main-menu">
+        <ul class="menu-list">
+            <li class="menu-item"><a href="/">🏠 Accueil</a></li>
+            <li class="menu-item"><a href="/tracking">📦 Suivi Colis</a></li>
+            <li class="menu-item"><a href="/shop">🛒 Boutique</a></li>
+            <li class="menu-item"><a href="/become-client">👥 Devenir Client</a></li>
+            <li class="menu-item">
+                <a href="#">💼 Entreprise</a>
+                <ul class="submenu">
+                    <li><a href="/careers">Carrières</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <h1 class="page-title">Suivez Votre Colis</h1>
+
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto;">
+            <form onsubmit="trackPackage(event)" style="display: flex; gap: 10px; flex-direction: column;">
+                <label style="font-weight: bold; color: #333;">Entrez le Numéro de Suivi :</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="trackingNumber" placeholder="ex. GOPOSTAL2026001" required style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    <button type="submit" style="padding: 10px 20px; background: linear-gradient(90deg, #c41e3a 0%, #1a3a7a 100%); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">🔍 Suivre</button>
+                </div>
+            </form>
+
+            <div id="trackingResult" style="margin-top: 30px; display: none;">
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                    <h2 id="resultTitle" style="color: #c41e3a; margin-bottom: 20px;"></h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div>
+                            <strong>Statut :</strong><br>
+                            <span id="resultStatus" style="color: #1a3a7a; font-size: 18px;"></span>
+                        </div>
+                        <div>
+                            <strong>Emplacement :</strong><br>
+                            <span id="resultLocation" style="color: #1a3a7a;"></span>
+                        </div>
+                        <div>
+                            <strong>Poids :</strong><br>
+                            <span id="resultWeight" style="color: #1a3a7a;"></span>
+                        </div>
+                        <div>
+                            <strong>Dernière Mise à Jour :</strong><br>
+                            <span id="resultDate" style="color: #1a3a7a;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trackingError" style="margin-top: 20px; padding: 15px; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; display: none;"></div>
+        </div>
+
+        <!-- DEMO PACKAGES -->
+        <div style="margin-top: 50px;">
+            <h2 style="text-align: center; color: #1a3a7a; margin-bottom: 30px;">Numéros de Suivi Démo</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Essayez ces numéros de suivi pour voir le système de suivi en action :</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <button onclick="document.getElementById('trackingNumber').value='GOPOSTAL2026001'; trackPackage({preventDefault: () => {}})" style="padding: 15px; background: white; border: 2px solid #c41e3a; color: #c41e3a; border-radius: 5px; cursor: pointer; font-weight: bold;">GOPOSTAL2026001</button>
+                <button onclick="document.getElementById('trackingNumber').value='GOPOSTAL2026002'; trackPackage({preventDefault: () => {}})" style="padding: 15px; background: white; border: 2px solid #1a3a7a; color: #1a3a7a; border-radius: 5px; cursor: pointer; font-weight: bold;">GOPOSTAL2026002</button>
+                <button onclick="document.getElementById('trackingNumber').value='GOPOSTAL2026003'; trackPackage({preventDefault: () => {}})" style="padding: 15px; background: white; border: 2px solid #c41e3a; color: #c41e3a; border-radius: 5px; cursor: pointer; font-weight: bold;">GOPOSTAL2026003</button>
+                <button onclick="document.getElementById('trackingNumber').value='GOPOSTAL2026004'; trackPackage({preventDefault: () => {}})" style="padding: 15px; background: white; border: 2px solid #1a3a7a; color: #1a3a7a; border-radius: 5px; cursor: pointer; font-weight: bold;">GOPOSTAL2026004</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GoPostal</h4>
+                <p>Services de livraison professionnels à Liège</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/tracking">Suivi Colis</a></li>
+                    <li><a href="/about">À Propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/become-client">Devenir Client</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@gopostal.com</p>
+                <p>📍 Liège, Belgique</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GoPostal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script>
+        // Auto-track if ID in URL
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            if (id) {
+                document.getElementById('trackingNumber').value = id;
+                trackPackage({preventDefault: () => {}});
+            }
+        });
+
+        async function trackPackage(e) {
+            e.preventDefault();
+            const trackingNumber = document.getElementById('trackingNumber').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            const errorDiv = document.getElementById('trackingError');
+
+            if (!trackingNumber) {
+                errorDiv.textContent = 'Veuillez entrer un numéro de suivi';
+                errorDiv.style.display = 'block';
+                resultDiv.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trackingNumber })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('resultTitle').textContent = `Colis ${data.trackingNumber}`;
+                    document.getElementById('resultStatus').textContent = data.status;
+                    document.getElementById('resultLocation').textContent = data.location;
+                    document.getElementById('resultWeight').textContent = data.weight;
+                    document.getElementById('resultDate').textContent = new Date(data.date).toLocaleString();
+                    
+                    resultDiv.style.display = 'block';
+                    errorDiv.style.display = 'none';
+                } else {
+                    errorDiv.textContent = data.message || 'Colis non trouvé';
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Erreur lors du suivi du colis';
+                errorDiv.style.display = 'block';
+                resultDiv.style.display = 'none';
+                console.error('Track error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

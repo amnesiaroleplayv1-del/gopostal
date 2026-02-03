@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrateur - GoPostal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .admin-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 30px 20px;
+            color: white;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-header {
+            margin-bottom: 40px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #4CAF50;
+        }
+
+        .sidebar-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="number"]:focus, input[type="file"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        /* Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-card h3 {
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .modal-header h2 {
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .close:hover {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>⚙️ GoPostal Admin</h2>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="#" onclick="showSection('dashboard')" class="active">📊 Dashboard</a>
+                <a href="#" onclick="showSection('suivi')">📦 Suivi des Colis</a>
+                <a href="#" onclick="showSection('clients')">👥 Compte Client</a>
+                <a href="#" onclick="showSection('stock')">📦 Stock</a>
+                <a href="#" onclick="showSection('employes')">👨‍💼 Employés</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">🔴 Déconnexion</button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="section-title">📊 Dashboard</h1>
+            </div>
+
+            <div class="content-area">
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Colis en Attente</h3>
+                            <div class="value" id="pending-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Colis en Cours</h3>
+                            <div class="value" id="in-transit-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Colis Livrés</h3>
+                            <div class="value" id="delivered-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Commandes</h3>
+                            <div class="value" id="total-orders">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Revenu Jour</h3>
+                            <div class="value" id="revenue-day">€ 0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Revenu Total</h3>
+                            <div class="value" id="revenue-total">€ 0</div>
+                        </div>
+                    </div>
+
+                    <h2>Activité Récente</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Heure</th>
+                                <th>Type</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-activity">
+                            <!-- Données dynamiques -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SUIVI DES COLIS SECTION -->
+                <div id="suivi" class="section">
+                    <div class="action-buttons">
+                        <input type="text" placeholder="Rechercher par numéro de suivi..." id="tracking-search" class="search-box">
+                        <button class="btn btn-success" onclick="loadTrackingData()">🔄 Actualiser</button>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Numéro de Suivi</th>
+                                <th>Client</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tracking-table">
+                            <!-- Données dynamiques -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- COMPTES CLIENTS SECTION -->
+                <div id="clients" class="section">
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openClientModal()">➕ Ajouter un Client</button>
+                        <input type="text" placeholder="Rechercher un client..." id="client-search" class="search-box">
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom d'Utilisateur</th>
+                                <th>Email</th>
+                                <th>Entreprise</th>
+                                <th>Catégorie</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table">
+                            <!-- Données dynamiques -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- STOCK SECTION -->
+                <div id="stock" class="section">
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openStockModal()">➕ Ajouter un Article</button>
+                        <input type="text" placeholder="Rechercher un article..." id="stock-search" class="search-box">
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Nom</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stock-table">
+                            <!-- Données dynamiques -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- EMPLOYÉS SECTION -->
+                <div id="employes" class="section">
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openEmployeeModal()">➕ Ajouter un Employé</button>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Colis Livrés (Semaine)</th>
+                                <th>Colis Livrés (Total)</th>
+                                <th>Revenu (Semaine)</th>
+                                <th>Revenu (Total)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table">
+                            <!-- Données dynamiques -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeClientModal()">&times;</span>
+                <h2>Nouveau Client</h2>
+            </div>
+            <form onsubmit="addClient(event)">
+                <div class="form-group">
+                    <label>Nom d'Utilisateur</label>
+                    <input type="text" id="client-username" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="client-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de Passe</label>
+                    <input type="password" id="client-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Nom de l'Entreprise</label>
+                    <input type="text" id="company-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie de Boutique</label>
+                    <select id="client-category" required>
+                        <option value="">-- Sélectionner --</option>
+                        <option value="electronique">Électronique</option>
+                        <option value="vetements">Vêtements</option>
+                        <option value="alimentaire">Alimentaire</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">✅ Créer</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeStockModal()">&times;</span>
+                <h2>Nouvel Article</h2>
+            </div>
+            <form onsubmit="addStock(event)">
+                <div class="form-group">
+                    <label>Nom de l'Article</label>
+                    <input type="text" id="stock-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie</label>
+                    <select id="stock-category" required>
+                        <option value="">-- Sélectionner --</option>
+                        <option value="electronique">Électronique</option>
+                        <option value="vetements">Vêtements</option>
+                        <option value="alimentaire">Alimentaire</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prix (€)</label>
+                    <input type="number" id="stock-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <input type="file" id="stock-image" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Quantité en Stock</label>
+                    <input type="number" id="stock-quantity" value="10" required>
+                </div>
+                <button type="submit" class="btn btn-primary">✅ Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeEmployeeModal()">&times;</span>
+                <h2>Nouvel Employé</h2>
+            </div>
+            <form onsubmit="addEmployee(event)">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="employee-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="employee-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="text" id="employee-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Commission par Colis (€)</label>
+                    <input type="number" id="employee-commission" step="0.01" value="5" required>
+                </div>
+                <button type="submit" class="btn btn-primary">✅ Créer</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // NAVIGATION
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            const titles = {
+                dashboard: '📊 Dashboard',
+                suivi: '📦 Suivi des Colis',
+                clients: '👥 Compte Client',
+                stock: '📦 Stock',
+                employes: '👨‍💼 Employés'
+            };
+            document.getElementById('section-title').textContent = titles[sectionId];
+            
+            document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionId === 'dashboard') loadDashboard();
+            if (sectionId === 'suivi') loadTrackingData();
+            if (sectionId === 'clients') loadClientsData();
+            if (sectionId === 'stock') loadStockData();
+            if (sectionId === 'employes') loadEmployeesData();
+        }
+
+        // DASHBOARD
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/admin/dashboard');
+                if (!response.ok) {
+                    throw new Error(`Erreur API: ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+
+                if (!data || typeof data !== 'object') {
+                    throw new Error('Données invalides reçues du serveur');
+                }
+
+                document.getElementById('pending-count').textContent = data.pendingPackages || 0;
+                document.getElementById('in-transit-count').textContent = data.inTransitPackages || 0;
+                document.getElementById('delivered-count').textContent = data.deliveredPackages || 0;
+                document.getElementById('total-orders').textContent = data.totalOrders || 0;
+                document.getElementById('revenue-day').textContent = '€ ' + (data.revenueDay || 0).toFixed(2);
+                document.getElementById('revenue-total').textContent = '€ ' + (data.revenueTotal || 0).toFixed(2);
+
+                const activityTable = document.getElementById('recent-activity');
+                activityTable.innerHTML = '';
+                (data.recentActivity || []).forEach(activity => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${activity.time || '-'}</td>
+                        <td>${activity.type || '-'}</td>
+                        <td>${activity.details || '-'}</td>
+                    `;
+                    activityTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement dashboard:', error);
+                alert('Erreur lors du chargement du tableau de bord. Veuillez réessayer.');
+            }
+        }
+
+        // SUIVI DES COLIS
+        async function loadTrackingData() {
+            try {
+                const response = await fetch('/api/admin/tracking');
+                const data = await response.json();
+                
+                const trackingTable = document.getElementById('tracking-table');
+                trackingTable.innerHTML = '';
+
+                data.packages.forEach(pkg => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${pkg.trackingNumber}</td>
+                        <td>${pkg.clientName}</td>
+                        <td>
+                            <select onchange="updateTrackingStatus('${pkg.trackingNumber}', this.value)">
+                                <option value="pris" ${pkg.status === 'pris' ? 'selected' : ''}>Pris en charge</option>
+                                <option value="preparation" ${pkg.status === 'preparation' ? 'selected' : ''}>En préparation</option>
+                                <option value="livraison" ${pkg.status === 'livraison' ? 'selected' : ''}>En livraison</option>
+                                <option value="livre" ${pkg.status === 'livre' ? 'selected' : ''}>Livré</option>
+                                <option value="retarde" ${pkg.status === 'retarde' ? 'selected' : ''}>Retardé</option>
+                                <option value="non-livre" ${pkg.status === 'non-livre' ? 'selected' : ''}>Non livré</option>
+                            </select>
+                        </td>
+                        <td>${new Date(pkg.date).toLocaleDateString('fr-FR')}</td>
+                        <td><button class="btn btn-primary" onclick="notifyTrackingClient('${pkg.trackingNumber}')">📧 Notifier</button></td>
+                    `;
+                    trackingTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement suivi:', error);
+            }
+        }
+
+        async function updateTrackingStatus(trackingNumber, status) {
+            try {
+                await fetch(`/api/admin/tracking/${trackingNumber}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                alert('Statut mis à jour');
+                loadTrackingData();
+            } catch (error) {
+                console.error('Erreur mise à jour:', error);
+            }
+        }
+
+        async function notifyTrackingClient(trackingNumber) {
+            try {
+                await fetch(`/api/admin/tracking/${trackingNumber}/notify`, { method: 'POST' });
+                alert('Client notifié');
+            } catch (error) {
+                console.error('Erreur notification:', error);
+            }
+        }
+
+        // COMPTES CLIENTS
+        async function loadClientsData() {
+            try {
+                const response = await fetch('/api/admin/clients');
+                if (!response.ok) {
+                    throw new Error(`Erreur API: ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+
+                if (!data || !Array.isArray(data.clients)) {
+                    throw new Error('Données invalides reçues du serveur');
+                }
+
+                const clientsTable = document.getElementById('clients-table');
+                clientsTable.innerHTML = '';
+
+                data.clients.forEach(client => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${client.id || '-'}</td>
+                        <td>${client.username || '-'}</td>
+                        <td>${client.email || '-'}</td>
+                        <td>${client.companyName || '-'}</td>
+                        <td>${client.category || '-'}</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="editClient(${client.id})">✏️ Modifier</button>
+                            <button class="btn btn-danger" onclick="deleteClient(${client.id})">🗑️ Supprimer</button>
+                        </td>
+                    `;
+                    clientsTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement clients:', error);
+                alert('Erreur lors du chargement des comptes clients. Veuillez réessayer.');
+            }
+        }
+
+        function openClientModal() {
+            document.getElementById('clientModal').classList.add('show');
+        }
+
+        function closeClientModal() {
+            document.getElementById('clientModal').classList.remove('show');
+        }
+
+        async function addClient(e) {
+            e.preventDefault();
+            const data = {
+                username: document.getElementById('client-username').value,
+                email: document.getElementById('client-email').value,
+                password: document.getElementById('client-password').value,
+                companyName: document.getElementById('company-name').value,
+                category: document.getElementById('client-category').value
+            };
+
+            try {
+                const response = await fetch('/api/admin/clients', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erreur API: ${response.status} ${response.statusText}`);
+                }
+
+                alert('Client créé avec succès');
+                closeClientModal();
+                document.querySelector('#clientModal form').reset();
+                loadClientsData();
+            } catch (error) {
+                console.error('Erreur création client:', error);
+                alert('Erreur lors de la création du compte client. Veuillez réessayer.');
+            }
+        }
+
+        async function deleteClient(id) {
+            if (!confirm('Êtes-vous sûr ?')) return;
+            try {
+                await fetch(`/api/admin/clients/${id}`, { method: 'DELETE' });
+                alert('Client supprimé');
+                loadClientsData();
+            } catch (error) {
+                console.error('Erreur suppression:', error);
+            }
+        }
+
+        // STOCK
+        async function loadStockData() {
+            try {
+                const response = await fetch('/api/admin/stock');
+                const data = await response.json();
+                
+                const stockTable = document.getElementById('stock-table');
+                stockTable.innerHTML = '';
+
+                data.items.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><img src="${item.image || 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2250%22%20height=%2250%22%3E%3Crect%20fill=%22%23eee%22%20width=%2250%22%20height=%2250%22/%3E%3C/svg%3E'}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
+                        <td>${item.name}</td>
+                        <td>${item.category}</td>
+                        <td>€ ${item.price.toFixed(2)}</td>
+                        <td>${item.quantity}</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="editStock(${item.id})">✏️ Modifier</button>
+                            <button class="btn btn-danger" onclick="deleteStock(${item.id})">🗑️ Supprimer</button>
+                        </td>
+                    `;
+                    stockTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement stock:', error);
+            }
+        }
+
+        function openStockModal() {
+            document.getElementById('stockModal').classList.add('show');
+        }
+
+        function closeStockModal() {
+            document.getElementById('stockModal').classList.remove('show');
+        }
+
+        async function addStock(e) {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('name', document.getElementById('stock-name').value);
+            formData.append('category', document.getElementById('stock-category').value);
+            formData.append('price', document.getElementById('stock-price').value);
+            formData.append('quantity', document.getElementById('stock-quantity').value);
+            const imageFile = document.getElementById('stock-image').files[0];
+            if (imageFile) formData.append('image', imageFile);
+
+            try {
+                await fetch('/api/admin/stock', {
+                    method: 'POST',
+                    body: formData
+                });
+                alert('Article ajouté');
+                closeStockModal();
+                document.querySelector('#stockModal form').reset();
+                loadStockData();
+            } catch (error) {
+                console.error('Erreur ajout article:', error);
+            }
+        }
+
+        async function deleteStock(id) {
+            if (!confirm('Êtes-vous sûr ?')) return;
+            try {
+                await fetch(`/api/admin/stock/${id}`, { method: 'DELETE' });
+                alert('Article supprimé');
+                loadStockData();
+            } catch (error) {
+                console.error('Erreur suppression:', error);
+            }
+        }
+
+        // EMPLOYÉS
+        async function loadEmployeesData() {
+            try {
+                const response = await fetch('/api/admin/employees');
+                const data = await response.json();
+                
+                const employeesTable = document.getElementById('employees-table');
+                employeesTable.innerHTML = '';
+
+                data.employees.forEach(emp => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${emp.name}</td>
+                        <td>${emp.packagesWeek}</td>
+                        <td>${emp.packagesTotal}</td>
+                        <td>€ ${emp.revenueWeek.toFixed(2)}</td>
+                        <td>€ ${emp.revenueTotal.toFixed(2)}</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="editEmployee(${emp.id})">✏️ Modifier</button>
+                            <button class="btn btn-danger" onclick="deleteEmployee(${emp.id})">🗑️ Supprimer</button>
+                        </td>
+                    `;
+                    employeesTable.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur chargement employés:', error);
+            }
+        }
+
+        function openEmployeeModal() {
+            document.getElementById('employeeModal').classList.add('show');
+        }
+
+        function closeEmployeeModal() {
+            document.getElementById('employeeModal').classList.remove('show');
+        }
+
+        async function addEmployee(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('employee-name').value,
+                email: document.getElementById('employee-email').value,
+                phone: document.getElementById('employee-phone').value,
+                commission: parseFloat(document.getElementById('employee-commission').value)
+            };
+
+            try {
+                await fetch('/api/admin/employees', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                alert('Employé créé');
+                closeEmployeeModal();
+                document.querySelector('#employeeModal form').reset();
+                loadEmployeesData();
+            } catch (error) {
+                console.error('Erreur création employé:', error);
+            }
+        }
+
+        async function deleteEmployee(id) {
+            if (!confirm('Êtes-vous sûr ?')) return;
+            try {
+                await fetch(`/api/admin/employees/${id}`, { method: 'DELETE' });
+                alert('Employé supprimé');
+                loadEmployeesData();
+            } catch (error) {
+                console.error('Erreur suppression:', error);
+            }
+        }
+
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const clientModal = document.getElementById('clientModal');
+            const stockModal = document.getElementById('stockModal');
+            const employeeModal = document.getElementById('employeeModal');
+            
+            if (event.target === clientModal) clientModal.classList.remove('show');
+            if (event.target === stockModal) stockModal.classList.remove('show');
+            if (event.target === employeeModal) employeeModal.classList.remove('show');
+        }
+
+        // Load dashboard on page load
+        window.onload = function() {
+            loadDashboard();
+        };
+    </script>
+</body>
+</html>
